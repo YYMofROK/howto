@@ -132,6 +132,7 @@
 >  >
 >  >  # MariaDB 공식 레포지토리 설정 스크립트 실행
 >  >  curl -LsS https://downloads.mariadb.com/MariaDB/mariadb_repo_setup | sudo bash -s -- --mariadb-server-version=11.4
+>  >  curl -LsS https://downloads.mariadb.com/MariaDB/mariadb_repo_setup | sudo bash -s -- --mariadb-server-version=12.3.3
 >  >  # 캐시 갱신 및 설치
 >  >  sudo dnf clean all
 >  >  sudo dnf install -y MariaDB-server MariaDB-client
