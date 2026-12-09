@@ -234,77 +234,31 @@
 > ---------------------------------------------------------------------------------------------
 >
 >  >```
->  > # OS 메이저 버전 확인 및 Remi 저장소 설치
->  > ROCKY_VER=$(cut -d: -f5 /etc/system-release-cpe | cut -d. -f1)
->  > sudo dnf install -y epel-release
->  > sudo dnf install -y https://rpms.remirepo.net/enterprise/remi-release-${ROCKY_VER}.rpm
->  > 
->  > # PHP 8.3 모듈 활성화
->  > sudo dnf module reset php -y
->  > sudo dnf module enable php:remi-8.3 -y
->  >```
->
->  >```
 >  >
->  >  # 1. Remi 저장소 활성화를 위한 EPEL 및 Remi RPM 설치
->  >  sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
->  >  sudo dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
->  >  
->  >  # 2. 기존의 기본 PHP 모듈 스트림 초기화
->  >  sudo dnf module reset php -y
->  >  
->  >  # 3. 원하는 PHP 버전 스트림 활성화 (8.2 또는 8.3 선택 가능)
->  >  # PHP 8.2를 원하시면 아래 명령어를 그대로 실행하세요.
->  >  #sudo dnf module enable php:remi-8.2 -y
->  >  # (만약 8.3을 원하시면 아래 주석을 풀고 실행)
->  >  sudo dnf module enable php:remi-8.3 -y
->  >  
->  >  # 4. 이제 dnf list를 다시 확인해보면 8.2 버전으로 바뀐 것을 볼 수 있습니다.
->  >  sudo dnf list php
+>  ># 1. 저장소(CRB/Remi) 활성화 및 PHP 버전 스트림 설정
+>  >/usr/bin/crb enable
+>  >dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 >  >
+>  ># 2. 기존 PHP 모듈 스트림 초기화 및 원하는 버전 활성화 (8.4 기준)
+>  >dnf module reset php -y
+>  >dnf module enable php:remi-8.4 -y
 >  >
->  >    yum install -y php
->  >    yum install -y php-common
->  >    yum install -y php-fpm
->  >    yum install -y php-process
->  >    yum install -y php-opcache
->  >    yum install -y php-pecl-apcu
->  >    yum install -y php-mysqlnd
->  >    yum install -y php-pdo
->  >    yum install -y php-gd
->  >    yum install -y php-mbstring
->  >    yum install -y php-xml
->  >    yum install -y php-pecl-zip
->  >    yum install -y php-bcmath
->  >    yum install -y php-pgsql
->  >    yum install -y php-odbc
->  >    yum install -y php-pdo.x86_64
->  >    yum install -y php-pdo-dblib.x86_64
->  >    yum install -y php-pecl-imagick.x86_64
->  >    yum install -y php-pecl-imagick-devel.x86_64
->  >    yum install -y php-xmlrpc.x86_64
->  >    yum install -y php-redis
->  >    yum install -y php-pecl-redis4
->  >    yum install -y php-brotli
->  >    yum install -y php-gmp
->  >    yum install -y php-imap
->  >    yum install -y php-json
->  >    yum install -y php-memcached 
->  >    yum install -y php-tidy
->  >    yum install -y php-pear 
->  >    yum install -y php-pecl-geoip
->  >    yum install -y php-pecl-json
->  >    yum install -y php-pecl-memcache
->  >    yum install -y php-pecl-mongodb
->  >    yum install -y php-pecl-rar
->  >    yum install -y php-pecl-pq 
->  >    yum install -y php-pecl-yaml 
->  >    yum install -y php-intl
->  >    yum install -y php-soap
->  >   
->  >   ; yum install -y php-cli # 위 라이브러리 설치후 필요할 경우 추가
->  >    systemctl restart httpd
->  >   
+>  ># 3. 활성화된 PHP 패키지 버전 확인
+>  >dnf list php
+>  >
+>  ># 4. PHP 코어 및 확장 모듈 일괄 설치
+>  >dnf install -y \
+>  >  php php-common php-fpm php-cli php-process php-opcache php-pear \
+>  >  php-mysqlnd php-pdo php-pgsql php-odbc php-pdo-dblib \
+>  >  php-gd php-pecl-imagick php-pecl-imagick-devel \
+>  >  php-mbstring php-xml php-xmlrpc php-soap php-intl \
+>  >  php-bcmath php-gmp php-imap php-tidy \
+>  >  php-pecl-zip php-brotli php-pecl-rar \
+>  >  php-pecl-apcu php-redis php-memcached \
+>  >  php-pecl-mongodb php-pecl-pq php-pecl-yaml php-pecl-geoip
+>  >
+>  ># 5. 웹 서버(Apache) 재시작 및 반영
+>  >systemctl restart httpd
 >  >```
 > ---------------------------------------------------------------------------------------------
 
